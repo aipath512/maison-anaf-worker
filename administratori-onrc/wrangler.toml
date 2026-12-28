@@ -1,0 +1,25 @@
+name = "firmsfinder-administratori-onrc"
+main = "index.js"
+compatibility_date = "2026-10-22"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["* * * * *"]   # citeste cate 24 MB pe minut; dupa terminare nu mai face nimic
+
+[vars]
+CAEN = "6920"           # alt sector = schimba codul si publica din nou
+FISIER = "raw/onrc/2026-09/od_reprezentanti_legali.csv"
+SURSA = "ONRC 2026-09-02"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "b2b-romania-db"
+database_id = "0d6de488-285f-458b-b4b0-5f9ac913c5f1"
+
+[[r2_buckets]]
+binding = "RAW"
+bucket_name = "b2b-romania-raw"
+
+[observability.logs]
+enabled = true
