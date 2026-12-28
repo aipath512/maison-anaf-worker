@@ -1,0 +1,21 @@
+name = "firmsfinder-completare-carteamare"
+main = "index.js"
+compatibility_date = "2026-10-22"
+keep_vars = true       # nu sterge secretul CARTEAMARE_API_KEY la publicare
+workers_dev = false    # fara adresa publica
+preview_urls = false
+
+[triggers]
+crons = ["* * * * *"]  # o data pe minut; fara cheie sau fara coada nu face nimic
+
+[vars]
+PE_MINUT = "50"        # limita lor: 60 pe minut
+PE_LUNA = "9900"       # limita lor: 10.000 pe luna; 100 raman rezerva
+
+[[d1_databases]]
+binding = "DB"
+database_name = "b2b-romania-db"
+database_id = "0d6de488-285f-458b-b4b0-5f9ac913c5f1"
+
+[observability.logs]
+enabled = true

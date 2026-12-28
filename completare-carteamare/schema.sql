@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS ff_carteamare_coada (cui INTEGER PRIMARY KEY, caen TEXT NOT NULL, ord INTEGER NOT NULL, stare INTEGER NOT NULL DEFAULT 0, incercari INTEGER NOT NULL DEFAULT 0, luat_la INTEGER, eroare TEXT);
+CREATE INDEX IF NOT EXISTS ix_ff_carteamare_coada ON ff_carteamare_coada(stare, ord);
+CREATE TABLE IF NOT EXISTS ff_carteamare_firma (cui INTEGER PRIMARY KEY, site TEXT, site_dovada TEXT, telefon TEXT, datorii INTEGER, contracte_nr INTEGER, contracte_lei INTEGER, achizitii_directe_nr INTEGER, achizitii_directe_lei INTEGER, fonduri_ue_nr INTEGER, fonduri_ue_lei INTEGER, ajutor_stat_nr INTEGER, ajutor_stat_lei INTEGER, licente_nr INTEGER, fisa_json TEXT NOT NULL, sursa TEXT NOT NULL, preluat_la TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ff_carteamare_stare (cheie TEXT PRIMARY KEY, valoare TEXT NOT NULL);
