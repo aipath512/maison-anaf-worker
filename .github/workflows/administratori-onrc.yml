@@ -1,0 +1,27 @@
+name: Administratori ONRC per CAEN
+on:
+  workflow_dispatch:
+    inputs:
+      caen:
+        description: Cod CAEN principal
+        default: "6920"
+  push:
+    branches: [main]
+    paths: ["administratori-onrc/**"]
+permissions:
+  contents: read
+jobs:
+  extrage:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CAEN: ${{ inputs.caen || '6920' }}
+      FISIER: /tmp/rep.csv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npx --yes wrangler@4 r2 object get b2b-romania-raw/raw/onrc/2026-09/od_reprezentanti_legali.csv --file /tmp/rep.csv --remote
+      - run: node administratori-onrc/extrage.mjs
