@@ -1,4 +1,4 @@
-// firmsfinder-completare-carteamare v1.0 - 2026-12-28
+// firmsfinder-completare-carteamare v1.1 - 2026-12-28 (cereri distribuite uniform pe minut)
 // Ia CUI-uri din coada FirmsFinder, cere fisa de la carteamare.ro (1 apel pe firma) si o salveaza cu sursa si data.
 // Stari in coada: 0 = de facut, 1 = in lucru, 2 = gata, 3 = abandonat (404 sau 3 esecuri).
 const API = 'https://carteamare.ro/api/v1/companies/';
@@ -47,9 +47,12 @@ export async function ruleaza(env, acum = Date.now()) {
 
   const scrieri = [];
   let apeluri = 0, gata = 0, pauza = 0, motiv = '', i = 0;
+  const start = Date.now(), pas = Number(env.PAS_MS ?? 1100);
   const lucrator = async () => {
     while (i < lot.length) {
-      const cui = lot[i++];
+      const k = i++, cui = lot[k];
+      const asteapta = start + k * pas - Date.now();
+      if (!pauza && asteapta > 0) await new Promise(ok => setTimeout(ok, asteapta));
       if (pauza) { scrieri.push(elibereaza(db, cui)); continue; }
       try {
         apeluri++;

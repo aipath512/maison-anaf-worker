@@ -4,7 +4,7 @@ const q = new DatabaseSync(':memory:'); q.exec(fs.readFileSync(new URL('./schema
 const wrap = (s, a = []) => ({ bind: (...b) => wrap(s, b), first: async () => q.prepare(s).get(...a) ?? null, all: async () => ({ results: q.prepare(s).all(...a) }), run: async () => q.prepare(s).run(...a) });
 const DB = { prepare: s => wrap(s), batch: async l => { for (const x of l) await x.run(); } };
 for (let c = 1; c <= 9; c++) q.prepare("INSERT INTO ff_carteamare_coada(cui,caen,ord) VALUES(?,?,?)").run(c, '6920', c);
-const env = { DB, PE_MINUT: '4', PE_LUNA: '12' }; let mod = 'ok', n = 0;
+const env = { DB, PE_MINUT: '4', PE_LUNA: '12', PAS_MS: '0' }; let mod = 'ok', n = 0;
 globalThis.fetch = async u => { n++; const cui = +u.split('/').pop();
   if (mod === '429') return new Response('{}', { status: 429, headers: { 'Retry-After': '90' } });
   if (cui === 2) return new Response('{}', { status: 404 }); if (cui === 3) return new Response('{}', { status: 500 });
